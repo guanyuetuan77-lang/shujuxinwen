@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="调休后遗症：你的生物钟还好吗？一份不太正经的全国调休生存报告。" />
+  <title>调休后遗症：你的生物钟还好吗？</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">全国调休生存报告 · 示例数据版</p>
+      <h1>调休后遗症：<br><span>你的生物钟还好吗？</span></h1>
+      <p class="dek">一份不太正经的全国调休生存报告。<br>我们不劝你早睡，只负责把“为什么又要上班”画出来。</p>
+      <div class="hero-stats">
+        <div><strong id="heroWorkDays">—</strong><span>最长连续上班日</span></div>
+        <div><strong id="heroFatigue">—</strong><span>全国平均裂开指数</span></div>
+        <div><strong>100%</strong><span>示例数据标注率</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section intro">
+      <div class="section-title"><span>01</span><h2>调休日历</h2></div>
+      <p class="lead">红色：今天本来应该躺着，但它说“来上班”。绿色：合法休息。紫色：连续七天乐——乐不乐不知道，日历先乐了。</p>
+      <div class="legend">
+        <span><i class="dot work"></i>调休上班</span>
+        <span><i class="dot rest"></i>休息日</span>
+        <span><i class="dot long"></i>连续工作风险段</span>
+      </div>
+      <div id="calendar" class="chart calendar-chart"></div>
+      <p class="source-note">当前为结构示例数据，日期仅用于演示可视化逻辑，不代表任何年份真实放假安排。</p>
+    </section>
+
+    <section class="section dark-section">
+      <div class="section-title light"><span>02</span><h2>情绪曲线：人还没到，灵魂先请假</h2></div>
+      <p class="lead light-text">把“累”“不想上班”“调休”“放假”放进同一条时间轴，看看调休前后，搜索行为如何像坐过山车。</p>
+      <div class="chart-card"><div id="emotionChart" class="chart"></div></div>
+      <div class="quote">“放假前：我要玩。放假后：我为什么还要上班。调休当天：互联网，我想你了。”</div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><span>03</span><h2>调休周 vs 正常周</h2></div>
+      <p class="lead">同一个打工人，在不同周型里，可能拥有完全不同的灵魂状态。以下指标均为<strong>示例数据</strong>，用于展示图表结构。</p>
+      <div id="weekCompare" class="chart compare-chart"></div>
+      <div class="cards">
+        <article class="metric-card"><span>☕</span><b>咖啡续命</b><em id="coffeeDelta">—</em><small>示例：订单指数变化</small></article>
+        <article class="metric-card"><span>⏰</span><b>迟到风险</b><em id="lateDelta">—</em><small>示例：迟到率变化</small></article>
+        <article class="metric-card"><span>🛏️</span><b>睡眠欠款</b><em id="sleepDelta">—</em><small>示例：平均睡眠变化</small></article>
+        <article class="metric-card"><span>🫠</span><b>摸鱼指数</b><em id="slackDelta">—</em><small>示例：相对指数变化</small></article>
+      </div>
+    </section>
+
+    <section class="section map-section">
+      <div class="section-title"><span>04</span><h2>全国疲惫地图：哪里先裂开？</h2></div>
+      <p class="lead">把“裂开指数”做成一张全国示意热力图。数值越高，代表样本中的疲惫感越集中——不是给省份贴标签，是给调休这件事找点证据。</p>
+      <div class="map-wrap">
+        <div id="provinceMap" class="chart province-chart"></div>
+        <aside class="map-note">
+          <h3>裂开指数怎么算？</h3>
+          <p>示例版采用问卷/行为指标的加权合成框架：睡眠损失、迟到率、负面情绪、搜索“累”等指标标准化后合成。</p>
+          <p class="tiny">⚠️ 当前数值全部为示例数据，不代表真实省际差异。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section calculator-section">
+      <div class="section-title"><span>05</span><h2>调休生存计算器</h2></div>
+      <p class="lead">输入你的上班日和休息日，看看这波调休会把你的灵魂推到哪个区间。</p>
+      <div class="calculator">
+        <div class="input-row">
+          <label>上班日数量<input id="workInput" type="number" min="1" max="30" value="5"></label>
+          <label>休息日数量<input id="restInput" type="number" min="1" max="14" value="2"></label>
+        </div>
+        <div class="result">
+          <div class="result-number"><span id="streakOutput">5</span><small>天最长连续工作</small></div>
+          <div><span id="levelBadge" class="level">轻微疲惫</span><p id="jokeOutput">还能撑，先把咖啡续上。</p></div>
+        </div>
+        <div class="fake-calendar" id="fakeCalendar"></div>
+      </div>
+    </section>
+
+    <section class="section conclusion">
+      <div class="section-title"><span>06</span><h2>所以，调休的账怎么算？</h2></div>
+      <div class="conclusion-grid">
+        <div><div class="big-emoji">💸</div><h3>经济账</h3><p>假期可能拉动出行、餐饮、文旅与票房等消费，但不同年份、地区和行业的实际效果需要用真实数据分别验证。</p></div>
+        <div><div class="big-emoji">🫠</div><h3>身体账</h3><p>连续工作、作息变化与睡眠不足可以通过问卷、睡眠记录、迟到率等数据观察；本项目不把示例数据当成医学结论。</p></div>
+      </div>
+      <blockquote>“调休就像借高利贷：假期爽一时，还款累一周。”</blockquote>
+      <p class="method">这不是一篇劝你“反对”或“支持”调休的文章，而是一份把日历、搜索、消费与疲惫感放到一起观察的可视化实验。真正上线前，请替换 data/ 下的示例数据，并在 sources.md 中补齐采集时间、口径与原始链接。</p>
+    </section>
+  </main>
+
+  <footer><span>调休后遗症 · 数据新闻工程实验</span><span>示例数据版 · 可替换为真实数据</span></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
