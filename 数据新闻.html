@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>情绪价值：一门正在兴起的生意？</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Oswald:wght@500;700&display=swap');
+
+:root {
+    --bg:#FDFBF7; --text:#1A1A1A; --orange:#FF5A00; --blue:#0038FF;
+    --yellow:#FFD600; --pink:#FF90C2; --green:#00C49F;
+    --border:2px solid #1A1A1A; --shadow:6px 6px 0px #1A1A1A;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; overflow-x:hidden; background-color:var(--bg); color:var(--text);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.8; -webkit-text-size-adjust:100%; scroll-behavior:smooth; position:relative; }
+body.locked { overflow:hidden; height:100vh; }
+::selection { background:var(--yellow); }
+
+/* 背景装饰 */
+.bg-shape-1 { position:fixed; top:10%; left:-10vw; width:40vw; height:40vw; background-color:var(--yellow);
+    opacity:.08; border-radius:50%; filter:blur(60px); z-index:-2; pointer-events:none; }
+.bg-shape-2 { position:fixed; bottom:10%; right:-10vw; width:50vw; height:50vw; background-color:var(--blue);
+    opacity:.05; border-radius:40% 60% 70% 30% / 40% 50% 60% 50%; filter:blur(60px); z-index:-2; pointer-events:none; }
+.bg-text { position:absolute; font-family:'Oswald',sans-serif; font-weight:700; font-size:18vw;
+    color:rgba(26,26,26,.02); z-index:-1; pointer-events:none; line-height:1;
+    text-transform:uppercase; white-space:nowrap; letter-spacing:-2px; }
+.side-en { position:absolute; font-family:'Oswald',sans-serif; font-weight:500; color:rgba(26,26,26,.1);
+    font-size:.8rem; letter-spacing:3px; text-transform:uppercase; writing-mode:vertical-rl;
+    z-index:-1; pointer-events:none; user-select:none; }
+
+#progressBar { position:fixed; top:0; left:0; height:5px; width:0%;
+    background:linear-gradient(90deg,var(--orange),var(--blue)); z-index:10000; transition:width .1s linear; }
+#mobileChapter { position:fixed; top:8px; right:10px; z-index:9999; font-family:'Oswald',sans-serif;
+    font-size:.72rem; letter-spacing:2px; background:var(--text); color:#fff; padding:3px 10px;
+    text-transform:uppercase; display:none; }
+@media (max-width:767px){ #mobileChapter{ display:block; } }
+
+/* 开屏页 */
+.landing-page { position:fixed; inset:0; width:100vw; height:100vh; background-color:var(--bg);
+    z-index:9999; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    transition:opacity .5s ease; overflow:hidden; }
+.landing-page::before { content:''; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(26,26,26,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(26,26,26,.03) 1px,transparent 1px);
+    background-size:20px 20px; }
+.landing-page.hide { opacity:0; pointer-events:none; }
+.shape-blob { position:absolute; background-color:var(--blue); border-radius:40% 60% 70% 30% / 40% 50% 60% 50%;
+    width:300px; height:300px; top:-50px; right:-100px; opacity:.1; animation:blobFloat 9s ease-in-out infinite; }
+.shape-blob-2 { position:absolute; background-color:var(--orange); border-radius:60% 40% 30% 70% / 50% 60% 40% 50%;
+    width:200px; height:200px; bottom:10%; left:-50px; opacity:.1; animation:blobFloat 11s ease-in-out infinite reverse; }
+@keyframes blobFloat { 0%,100%{ transform:translate(0,0) rotate(0deg);} 50%{ transform:translate(25px,35px) rotate(18deg);} }
+.landing-content { position:relative; z-index:10; text-align:center; padding:40px 30px; background:#fff;
+    border:var(--border); box-shadow:12px 12px 0 var(--blue); max-width:90%;
+    animation:cardIn .8s cubic-bezier(.2,1.2,.3,1) both; transform: rotate(-2deg); }
+@keyframes cardIn { from{ opacity:0; transform:translateY(30px) rotate(-1.5deg);} to{ opacity:1; transform:none; transform: rotate(-2deg);} }
+.landing-content h2 { font-size:1rem; color:var(--orange); letter-spacing:3px; margin-bottom:20px;
+    text-transform:uppercase; font-family:'Oswald',sans-serif; }
+.landing-content h1 { font-family:'Noto Serif SC',serif; font-size:2.2rem; font-weight:900; line-height:1.3; margin-bottom:40px; }
+.landing-content h1 span { color:var(--blue); display:block; font-size:2.8rem; margin-top:5px; }
+.enter-btn { background:var(--orange); color:#fff; border:var(--border); padding:15px 40px; font-size:1.2rem;
+    font-weight:bold; cursor:pointer; box-shadow:4px 4px 0 var(--text); transition:all .2s;
+    display:inline-flex; align-items:center; gap:10px; font-family:inherit; }
+.enter-btn:hover, .enter-btn:active { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--text); background:var(--text); }
+.float-item { position: absolute; font-family: 'Noto Serif SC', serif; font-weight: 900;
+    color: rgba(0, 56, 255, 0.06); white-space: nowrap; user-select: none;
+    pointer-events: none; z-index: 2; animation: floatUp linear infinite; }
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; } 90% { opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(20deg); opacity: 0; }
+}
+
+/* 正文布局 */
+.container { width:100%; max-width:100%; padding:20px 16px 80px; margin:0 auto; position:relative; z-index:1; }
+.section { margin-bottom:80px; position:relative; }
+.title-tag { font-family:'Oswald',sans-serif; font-size:.9rem; color:var(--blue); letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:10px; display:inline-block;
+    border-bottom:3px solid var(--blue); padding-bottom:2px; }
+.section-title { font-family:'Noto Serif SC',serif; font-size:1.8rem; font-weight:900; margin-bottom:20px;
+    line-height:1.3; word-break:break-all; }
+p { margin-bottom:15px; font-size:1rem; color:#333; text-align:justify; text-indent:2em; overflow-wrap:break-word; }
+b.highlight { background-color:var(--yellow); padding:0 4px; }
+.grid-2 { display:flex; flex-direction:column; gap:30px; }
+.text-box { width:100%; position:relative; z-index:2; }
+
+.lead { font-size:1.1rem; border-left:6px solid var(--orange); background:#fff; padding:20px 24px;
+    box-shadow:4px 4px 0 rgba(0,0,0,.08); text-indent:0; margin-bottom:30px; line-height:1.8; font-weight:bold; }
+
+@media (min-width:768px){
+    .landing-content { padding:60px 80px; box-shadow:16px 16px 0 var(--blue); }
+    .landing-content h1 { font-size:3.5rem; } .landing-content h1 span { font-size:4.5rem; }
+    .container { max-width:1200px; padding:40px 20px 100px; }
+    .section { margin-bottom:120px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .grid-2.reverse .text-box { order:2; } .grid-2.reverse .chart-container { order:1; }
+    .section-title { font-size:2.4rem; margin-bottom:30px; }
+    p { font-size:1.1rem; }
+    .chart-container { height:400px !important; }
+}
+
+.chart-container { width:100%; min-width:0; height:320px; background:#fff; border:var(--border);
+    box-shadow:var(--shadow); padding:10px; position:relative; overflow:hidden; z-index:2; }
+.chart-container iframe { width:100%; height:100%; border:none; }
+.chart-corner { position:absolute; width:12px; height:12px; z-index:10; pointer-events:none; }
+.chart-corner.tl { top:6px; left:6px; border-top:2px solid var(--text); border-left:2px solid var(--text); }
+.chart-corner.tr { top:6px; right:6px; border-top:2px solid var(--text); border-right:2px solid var(--text); }
+.chart-corner.bl { bottom:6px; left:6px; border-bottom:2px solid var(--text); border-left:2px solid var(--text); }
+.chart-corner.br { bottom:6px; right:6px; border-bottom:2px solid var(--text); border-right:2px solid var(--text); }
+
+/* 互动测试 */
+.test-section { min-height:60vh; display:flex; flex-direction:column; justify-content:center;
+    align-items:center; text-align:center; margin-bottom:80px; }
+.test-section h2 { font-family:'Noto Serif SC',serif; font-size:1.6rem; margin-bottom:40px;
+    font-weight:900; line-height:1.5; }
+.btn-group { display:flex; flex-direction:column; gap:20px; width:100%; max-width:300px; }
+@media (min-width:768px){ .btn-group { flex-direction:row; max-width:600px; justify-content:center; } }
+.test-btn { background:var(--text); color:#fff; border:var(--border); padding:15px 30px; font-size:1.1rem;
+    font-weight:bold; cursor:pointer; box-shadow:4px 4px 0 var(--orange); transition:all .2s; font-family:inherit; }
+.test-btn.blue { background:var(--blue); box-shadow:4px 4px 0 var(--text); }
+.test-btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--pink); }
+
+/* 弹窗 */
+.modal-overlay { position:fixed; inset:0; background:rgba(26,26,26,.6); backdrop-filter:blur(4px);
+    z-index:10000; display:flex; justify-content:center; align-items:center; opacity:0;
+    pointer-events:none; transition:opacity .3s ease; padding:16px; }
+.modal-overlay.active { opacity:1; pointer-events:auto; }
+.modal-content { background:var(--bg); border:var(--border); box-shadow:10px 10px 0 var(--blue);
+    padding:30px; max-width:90%; width:500px; position:relative; max-height:85vh; overflow-y:auto; }
+.modal-close { position:absolute; top:15px; right:15px; background:none; border:none; font-size:1.5rem;
+    font-weight:bold; cursor:pointer; color:var(--text); line-height:1; }
+.modal-title { font-family:'Noto Serif SC',serif; font-size:1.4rem; font-weight:900; margin-bottom:15px;
+    color:var(--orange); padding-right:30px; }
+.modal-text { font-size:1rem; font-weight:bold; text-indent:0; text-align:left; margin-bottom:25px; line-height:1.7; }
+.modal-btn { background:var(--text); color:#fff; border:var(--border); padding:10px 20px; font-size:1rem;
+    font-weight:bold; cursor:pointer; width:100%; box-shadow:3px 3px 0 var(--orange);
+    transition:all .2s; font-family:inherit; }
+.modal-btn:hover { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--orange); }
+
+/* 数字卡 */
+.data-dashboard { display:flex; flex-direction:column; gap:28px; margin:42px 0 50px; }
+@media (min-width:768px){ .data-dashboard { flex-direction:row; gap:28px; justify-content:space-between; align-items:stretch; } }
+.number-card { flex:1; min-width:0; background:#fff; border:var(--border); box-shadow:var(--shadow); padding:32px 24px 28px;
+    text-align:center; position:relative; transition:transform .25s, box-shadow .25s; }
+.number-card:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--text); }
+.num-box { font-family:'Oswald',sans-serif; margin-bottom:18px; line-height:1.12; min-height:1.12em; }
+.number { display:inline-block; font-size:clamp(3.2rem, 5vw, 4.4rem); font-weight:900; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+.unit { font-size:1.2rem; font-weight:bold; margin-left:5px; color:#555; }
+.desc { font-size:.95rem; font-weight:bold; text-indent:0; margin-bottom:12px; line-height:1.65; color:var(--text); text-align:center; }
+.source { display:inline-block; margin-top:8px; font-size:.75rem; color:#888; font-weight:normal; background:#f0f0f0; padding:4px 8px; border-radius:4px; line-height:1.5; }
+
+/* 时间轴 */
+.timeline { position:relative; margin:35px 0; padding-left:22px; }
+.timeline::before { content:''; position:absolute; left:6px; top:6px; bottom:6px; width:3px; background:var(--text); }
+.tl-item { position:relative; margin-bottom:22px; background:#fff; border:var(--border);
+    box-shadow:4px 4px 0 var(--text); padding:14px 16px; }
+.tl-item::before { content:''; position:absolute; left:-23px; top:22px; width:13px; height:13px;
+    background:var(--orange); border:2px solid var(--text); border-radius:50%; }
+.tl-year { font-family:'Oswald',sans-serif; font-size:.85rem; letter-spacing:2px; color:var(--blue); }
+.tl-word { font-family:'Noto Serif SC',serif; font-weight:900; font-size:1.15rem; margin:2px 0 6px; }
+.tl-desc { font-size:.88rem; color:#555; text-indent:0; margin:0; }
+
+/* 三路径卡 */
+.path-grid { display:grid; grid-template-columns:1fr; gap:24px; margin:30px 0; }
+@media (min-width:900px){ .path-grid { grid-template-columns:repeat(3,1fr); } }
+.path-card { background:#fff; border:var(--border); box-shadow:var(--shadow); display:flex;
+    flex-direction:column; transition:transform .25s, box-shadow .25s; }
+.path-card:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--text); }
+.pc-head { padding:14px 16px; border-bottom:var(--border); font-family:'Noto Serif SC',serif;
+    font-weight:900; font-size:1.15rem; display:flex; justify-content:space-between; align-items:center; }
+.pc-head .pc-no { font-family:'Oswald',sans-serif; font-size:.8rem; letter-spacing:2px; opacity:.85; }
+.pc-a .pc-head { background:var(--yellow); } .pc-b .pc-head { background:var(--pink); }
+.pc-c .pc-head { background:#CFE0FF; }
+.pc-body { padding:6px 16px 16px; }
+.pc-field { display:flex; gap:10px; padding:10px 0; border-bottom:1px dashed #ccc; }
+.pc-field:last-child { border-bottom:none; }
+.pc-label { min-width:64px; font-size:.72rem; letter-spacing:1px; color:#999;
+    font-family:'Oswald',sans-serif; text-transform:uppercase; padding-top:3px; }
+.pc-value { font-size:.92rem; font-weight:bold; color:#222; line-height:1.6; }
+.pc-value small { display:block; font-weight:normal; color:#888; font-size:.8rem; }
+.pc-meter { margin-top:12px; }
+.pc-meter .m-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:.78rem; font-weight:bold; }
+.pc-meter .m-name { width:52px; flex:none; color:#666; }
+.pc-meter .m-track { flex:1; height:12px; background:#eee; border:1.5px solid var(--text); overflow:hidden; }
+.pc-meter .m-fill { height:100%; transition:width 1.1s cubic-bezier(.2,.9,.3,1); }
+.pc-meter .m-num { width:44px; text-align:right; font-family:'Oswald',sans-serif; }
+
+/* 数据表 */
+.table-wrap { width:100%; background:#fff; border:var(--border); box-shadow:var(--shadow);
+    overflow-x:auto; position:relative; z-index:2; }
+table.data-table { width:100%; border-collapse:collapse; font-size:.88rem; min-width:660px; }
+table.data-table th { background:var(--text); color:#fff; padding:12px 10px; font-size:.82rem;
+    letter-spacing:.5px; text-align:center; }
+table.data-table th:first-child, table.data-table td:first-child { text-align:left; }
+table.data-table td { padding:11px 10px; text-align:center; border-bottom:1px solid #ddd; }
+table.data-table tr:last-child td { border-bottom:none; }
+table.data-table tr:nth-child(even) td { background:#FAFAFA; }
+table.data-table tr.ctl td { background:#F0F4FF; }
+
+/* 对比商品卡 */
+.vs-grid { display:grid; grid-template-columns:1fr; gap:22px; margin:26px 0; }
+@media (min-width:768px){ .vs-grid { grid-template-columns:1fr 1fr; } }
+.vs-card { border:var(--border); box-shadow:var(--shadow); background:#fff; overflow:hidden; }
+.vs-tag { padding:10px 16px; font-weight:900; border-bottom:var(--border); font-family:'Noto Serif SC',serif; }
+.vs-card.hot .vs-tag { background:var(--orange); color:#fff; }
+.vs-card.plain .vs-tag { background:#EDEDED; }
+.vs-img { height:130px; display:flex; align-items:center; justify-content:center; font-size:3.2rem; border-bottom:var(--border); }
+.vs-card.hot .vs-img { background:#FFF1E8; } .vs-card.plain .vs-img { background:#F4F4F4; }
+.vs-list { padding:14px 16px; }
+.vs-row { display:flex; justify-content:space-between; gap:10px; padding:7px 0;
+    border-bottom:1px dashed #ddd; font-size:.92rem; }
+.vs-row:last-child { border-bottom:none; }
+.vs-row .k { color:#888; } .vs-row .v { font-weight:900; text-align:right; }
+.vs-card.hot .vs-row .v.price { color:var(--orange); font-size:1.1rem; }
+.vs-card.plain .vs-row .v.price { color:var(--text); font-size:1.1rem; }
+.vs-quote { margin:0 16px 16px; background:#F7F7F7; border-left:4px solid var(--text);
+    padding:10px 12px; font-size:.85rem; color:#555; text-indent:0; }
+
+/* 标签云 */
+.tag-cloud { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:30px 0; }
+.bubble { display:inline-flex; align-items:center; gap:6px; padding:10px 18px; font-weight:900;
+    font-size:0.95rem; border-radius:50px; border:var(--border); box-shadow:4px 4px 0 var(--text);
+    cursor:default; transition:all 0.2s; background:#fff; }
+.bubble:hover { transform:scale(1.05); z-index:10; box-shadow:6px 6px 0 var(--text); }
+.bubble:nth-child(1) { background:#FFE5E5; } .bubble:nth-child(2) { background:#E5F0FF; }
+.bubble:nth-child(3) { background:#FFF8D6; } .bubble:nth-child(4) { background:#F3E5FF; }
+.bubble:nth-child(5) { background:#E5FFED; } .bubble:nth-child(6) { background:#FFE5F5; }
+
+/* 捏捏小游戏 */
+.squishy-game { display:flex; flex-direction:column; align-items:center; justify-content:center;
+    margin:40px 0; padding:40px 20px; background:#fff; border:var(--border); box-shadow:var(--shadow);
+    position:relative; z-index:2; overflow:hidden; }
+.squishy-text { font-weight:bold; margin-bottom:30px; font-size:1.1rem; color:#555; text-align:center; }
+.squishy { width:160px; height:160px;
+    background:radial-gradient(circle at 30% 30%,#FFE87A 0%,#FFD600 70%,#E6C200 100%);
+    border:4px solid var(--text); border-radius:50%;
+    box-shadow:0 25px 20px rgba(0,0,0,.15), inset 0 -10px 15px rgba(0,0,0,.1);
+    cursor:grab; display:flex; justify-content:center; align-items:center;
+    user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+    position:relative; padding:0; touch-action:none;
+    transition:transform .6s cubic-bezier(.25,1.8,.4,1), border-radius .6s cubic-bezier(.25,1.8,.4,1),
+        box-shadow .6s cubic-bezier(.25,1.8,.4,1), background .6s ease; outline-offset:6px; }
+.squishy::after { content:'>_<'; font-family:monospace; font-weight:900; font-size:2rem; color:var(--text); transition:all .1s; }
+.squishy:active, .squishy.squished {
+    transform:scale(1.5,.45) translateY(35px);
+    border-radius:40% 60% 30% 70% / 50% 40% 60% 50%;
+    box-shadow:0 5px 10px rgba(0,0,0,.1), inset 0 -2px 5px rgba(0,0,0,.05);
+    cursor:grabbing; transition:transform .1s ease-out, border-radius .1s ease-out, box-shadow .1s ease-out; }
+.squishy:active::after, .squishy.squished::after { content:'>o<'; transform:scale(1.2,.6); }
+.float-text { position:fixed; font-weight:900; font-size:1.4rem; pointer-events:none;
+    animation:floatUpFade .8s cubic-bezier(.175,.885,.32,1) forwards; z-index:10001;
+    text-shadow:2px 2px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff; }
+@keyframes floatUpFade {
+    0%{ transform:translateY(0) scale(.5) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(-100px) scale(1.5) rotate(-10deg); opacity:0; } }
+.secret-msg { margin-top:60px; font-weight:bold; color:var(--orange); font-size:1.1rem; opacity:0;
+    transition:opacity .5s; text-align:center; line-height:1.6; transform:translateY(20px); }
+.secret-msg.show { opacity:1; transform:translateY(0); transition:all .8s cubic-bezier(.175,.885,.32,1.275); }
+
+/* 采访 / 评论 */
+.interview-box { background:var(--pink); border:var(--border); box-shadow:var(--shadow);
+    padding:30px 20px; margin:30px 0; position:relative; z-index:2; }
+.interview-box h3 { font-family:'Noto Serif SC',serif; font-size:1.4rem; margin-bottom:15px; }
+.interview-box p { font-size:1.05rem; font-weight:bold; text-indent:0; margin-bottom:10px; }
+.interview-box span { font-size:.9rem; color:#444; display:block; text-align:right; }
+.tabs { display:flex; border:var(--border); box-shadow:var(--shadow); background:#fff;
+    margin-bottom:20px; position:relative; z-index:2; }
+.tab-btn { flex:1; padding:12px 8px; text-align:center; font-weight:bold; cursor:pointer;
+    transition:background .2s; font-size:.95rem; user-select:none; background:none; border:none; font-family:inherit; }
+.tab-btn.active { background:var(--blue); color:#fff; }
+.tab-btn:first-child { border-right:var(--border); }
+.tab-btn:first-child.active { background:var(--orange); }
+.tab-content { display:none; } .tab-content.active { display:block; animation:popIn .4s ease; }
+@keyframes popIn { from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+.chat-wrapper { display:flex; flex-direction:column; gap:15px; }
+.chat-bubble { background:#fff; border:var(--border); border-radius:15px 15px 15px 0; padding:15px;
+    box-shadow:3px 3px 0 var(--text); max-width:90%; align-self:flex-start; animation:chatPop .4s ease both; }
+.chat-bubble.right { border-radius:15px 15px 0 15px; background:#F0F4FF; align-self:flex-end; animation-delay:.2s; }
+.chat-bubble .text { font-weight:bold; margin-bottom:8px; font-size:.95rem; text-indent:0; overflow-wrap:break-word; }
+.chat-bubble .meta { font-size:.8rem; color:#666; display:flex; justify-content:space-between; gap:10px; }
+@keyframes chatPop { 0%{ opacity:0; transform:scale(.9) translateY(10px);} 100%{ opacity:1; transform:scale(1) translateY(0);} }
+
+/* 结语 / 清单 */
+.macro-box { background:var(--text); color:#fff; padding:25px 20px; border:var(--border);
+    box-shadow:var(--shadow); margin-bottom:30px; }
+.macro-box h2 { font-family:'Noto Serif SC',serif; font-size:1.3rem; margin-bottom:15px; color:var(--yellow); }
+.macro-box p { color:#ddd; font-size:.95rem; text-indent:0; margin-bottom:15px; }
+.checklist { background:#fff; border:var(--border); box-shadow:var(--shadow); padding:24px 20px; margin-top:26px; }
+.checklist h3 { font-family:'Noto Serif SC',serif; margin-bottom:14px; font-size:1.2rem; }
+.check-item { display:flex; gap:12px; align-items:flex-start; padding:12px; border:2px dashed #bbb;
+    margin-bottom:12px; cursor:pointer; transition:all .25s; background:#FCFCFC; }
+.check-item:hover { border-color:var(--orange); }
+.check-item .box { width:22px; height:22px; flex:none; border:2px solid var(--text); background:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:900; margin-top:2px; }
+.check-item.done { background:#FFF7D6; border-style:solid; border-color:var(--text); }
+.check-item.done .box { background:var(--yellow); } .check-item.done .box::after { content:'✓'; }
+.check-item .ci-text { font-size:.95rem; font-weight:bold; line-height:1.6; }
+.analysis-box { background:#F0F4FF; border-left:5px solid var(--blue); padding:15px; margin-top:15px;
+    font-size:.95rem; box-shadow:3px 3px 0 rgba(0,0,0,.05); position:relative; z-index:2; }
+.analysis-box b { color:var(--blue); display:block; margin-bottom:5px; font-size:1rem; }
+.analysis-box p { text-indent:0; margin-bottom:0; font-size:.95rem; }
+
+/* 页脚 */
+.footer-method { background:#fff; border:var(--border); padding:25px; margin-top:50px;
+    box-shadow:var(--shadow); font-size:.9rem; position:relative; z-index:2; }
+.footer-method h3 { font-size:1.2rem; margin-bottom:15px; border-bottom:2px dashed var(--text); padding-bottom:10px; }
+.footer-method ul { margin-left:20px; color:#444; margin-bottom:15px; line-height:1.8; }
+.footer-method li { margin-bottom:6px; }
+.footer-method p { text-indent:0; font-size:.85rem; color:#666; }
+
+/* 导航 (右侧快捷跳转) */
+.side-nav { position:fixed; right:14px; top:50%; transform:translateY(-50%); z-index:9999;
+    display:none; flex-direction:column; gap:16px; }
+@media (min-width:768px){ .side-nav { display:flex; } }
+.side-nav a { 
+    width:14px; height:14px; border:2px solid var(--text); background:#fff; display:block;
+    transition:background .2s, transform .2s; 
+    position:relative;
+}
+.side-nav a::before {
+    content:''; position:absolute; top:-12px; left:-12px; right:-12px; bottom:-12px;
+}
+.side-nav a:hover, .side-nav a.active { background:var(--orange); transform:scale(1.2); }
+
+#backToTop { position:fixed; bottom:30px; right:30px; background:var(--yellow); color:var(--text);
+    font-weight:bold; border:var(--border); box-shadow:3px 3px 0 var(--text); padding:10px 15px;
+    cursor:pointer; z-index:1000; display:none; transition:all .2s; font-family:inherit; font-size:.95rem; }
+#backToTop:hover { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--text); }
+
+/* 大引语框 */
+.pull-quote{
+    position:relative;
+    background:var(--pink);
+    border:3px solid var(--text);
+    box-shadow:8px 8px 0 var(--text);
+    padding:45px 38px 26px; 
+    margin:34px 0;
+    border-radius:2px;
+}
+.pull-quote .pq-label{
+    font-family:'Noto Serif SC',serif;
+    font-weight:700;
+    font-size:1.25rem;
+    line-height:1.5;
+    margin:0 0 14px;
+    color:var(--text);
+}
+.pull-quote .pq-text{
+    font-family:'Noto Serif SC',serif;
+    font-size:1.02rem;
+    line-height:1.85;
+    margin:0 0 16px;
+    color:var(--text);
+}
+.pull-quote .pq-source{
+    text-align:right;
+    font-size:.86rem;
+    letter-spacing:.04em;
+    color:var(--text);
+    opacity:.78;
+    margin:0;
+}
+.pull-quote::before{
+    content:'“';
+    position:absolute;
+    top:-25px; left:22px; 
+    font-family:'Noto Serif SC',serif;
+    font-size:4.2rem;
+    line-height:1;
+    color:var(--yellow);
+    -webkit-text-stroke:2px var(--text);
+    background:var(--bg);
+    border:2px solid var(--text);
+    padding:0 8px;
+}
+.story-thread{background:#FFF3C4;border-left:5px solid #FF9F1C;padding:18px 22px;margin:26px 0 34px;color:#332400;box-shadow:4px 4px 0 rgba(26,26,26,.12);text-indent:0;line-height:1.85;border-radius:2px}.story-thread strong{color:#9A4C00}.story-kicker{display:block;font:700 .72rem Oswald,sans-serif;letter-spacing:1.5px;color:#A45B00;margin-bottom:6px}
+.story-ending{background:#FFF3C4;color:#332400;padding:clamp(36px,8vw,100px) 24px;margin:50px calc(50% - 50vw);text-align:center;position:relative;overflow:hidden;min-height:55vh;display:flex;flex-direction:column;justify-content:center}.story-ending h2{font:900 clamp(2rem,6vw,5rem) 'Noto Serif SC',serif;line-height:1.35;color:#1A1A1A;max-width:950px;margin:0 auto 30px}.story-ending p{color:#333;text-indent:0;text-align:center;max-width:760px;margin:12px auto;font-size:clamp(1rem,2vw,1.25rem)}.story-ending .ending-numbers{display:flex;gap:clamp(18px,5vw,70px);justify-content:center;flex-wrap:wrap;margin:34px auto 14px}.story-ending .ending-number{font:700 clamp(2.7rem,8vw,6rem) Oswald,sans-serif;color:#fff;line-height:1.1}.story-ending .ending-number small{display:block;font:600 .8rem sans-serif;letter-spacing:2px;color:#FFD600;margin-top:8px}
+
+.story-bubble{display:flex;align-items:flex-end;gap:14px;margin:28px auto 42px;max-width:850px}.story-person{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#FFD6A0;border:2px solid #1A1A1A;font-size:2rem;box-shadow:3px 3px 0 #1A1A1A}.story-speech{position:relative;background:#FFF3C4;border:2px solid #1A1A1A;border-radius:18px 18px 18px 4px;padding:18px 22px;line-height:1.8;color:#332400;box-shadow:4px 4px 0 rgba(26,26,26,.15)}.story-speech a{display:inline-block;margin-top:8px;color:#0038FF;font-weight:bold}.story-ending{background:#FFF3C4!important;color:#332400!important}.story-ending h2{color:#1A1A1A!important}.story-ending p{color:#333!important}.footer-method{margin-top:64px!important;border-top:8px solid var(--blue);background:#fff;padding:30px;box-shadow:8px 8px 0 #DCE5FF}
+.story-person{width:120px;height:auto;flex-basis:120px;border:0;background:transparent;box-shadow:none;border-radius:0;overflow:visible}.story-person img{display:block;width:100%;height:auto;max-height:150px;object-fit:contain;object-position:center bottom}.story-bubble{align-items:flex-end;gap:10px}.story-speech{flex:1}@media(max-width:600px){.story-person{width:82px;flex-basis:82px}.story-person img{max-height:110px}.story-speech{padding:14px 16px}}
+</style>
+</head>
+<body class="locked">
+
+<!-- 开屏动画 -->
+<div class="landing-page" id="landingPage">
+    <div class="shape-blob"></div>
+    <div class="shape-blob-2"></div>
+    <div class="float-item" style="left: 10%; animation-duration: 12s; font-size: 2rem;">悦己</div>
+    <div class="float-item" style="left: 70%; animation-duration: 15s; font-size: 3rem; animation-delay: 2s;">治愈</div>
+    <div class="float-item" style="left: 30%; animation-duration: 18s; font-size: 1.5rem; animation-delay: 4s;">情绪价值</div>
+    <div class="float-item" style="left: 80%; animation-duration: 14s; font-size: 2.5rem; animation-delay: 1s;">解压</div>
+
+    <div class="landing-content">
+        <h2>Data Journalism / 2026</h2>
+        <h1>情绪价值：<br>一门正在兴起的<span>生意？</span></h1>
+        <button class="enter-btn" onclick="enterSite()">开启深度调查 ↓</button>
+    </div>
+</div>
+
+<!-- 正文 -->
+<div id="progressBar" style="width: 0%;"></div>
+<div id="mobileChapter">01 / TREND</div>
+
+<div class="bg-shape-1"></div>
+<div class="bg-shape-2"></div>
+
+<!-- 侧边快捷导航 -->
+<nav class="side-nav" id="sideNav">
+    <a href="#sec0" title="互动测试" class=""></a>
+    <a href="#sec1" title="为什么被讨论" class="active"></a>
+    <a href="#sec2" title="三条付费路径" class=""></a>
+    <a href="#sec3" title="价格与营销" class=""></a>
+    <a href="#sec4" title="真实体验"></a>
+    <a href="#sec5" title="结语"></a>
+</nav>
+
+<!-- 测试弹窗 -->
+<div class="modal-overlay" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()" aria-label="关闭">×</button>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-text" id="modalText"></div>
+        <button class="modal-btn" onclick="closeAndScroll()">看看数据怎么说 ↓</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- 互动测试 -->
+    <div class="section test-section" id="sec0" data-chapter="00 / TEST">
+        <div class="bg-text" style="top:-5%; left:0;">TEST</div>
+        <div class="side-en" style="right:-5%; top:20%;">COGNITIVE TEST</div>
+        <div id="test-container" style="position:relative; z-index:2;">
+            <h2>回想一下，你最近一次花钱，<br>是为了“功能”，还是为了“感觉”？</h2>
+            <div class="btn-group">
+                <button class="test-btn" onclick="showResult('func')">为了实用功能</button>
+                <button class="test-btn blue" onclick="showResult('emo')">为了情绪价值</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="story-bubble"><div class="story-person"><img src="https://raw.githubusercontent.com/guanyuetuan77-lang/shujuxinwen/9bba77658a035b01e3866ad6fb3f09882eb7cead/chahua.png" alt="情绪消费故事插画"></div><div class="story-speech"><span class="story-kicker">真实报道 · 新华社 2025-03-14</span>大三学生胥雨曦每周末去谷子店开一个盲盒，把它当作繁重学业之外的“小乐子”。抽到隐藏款时，她会感到满足和开心。一个小小的盲盒，装着的似乎不只是一件玩具，也有一段等待揭晓的时刻。<br><a href="https://app.xinhuanet.com/news/article.html?articleId=2b5d2193758294ed1404322907d08da7" target="_blank" rel="noopener">读新华社原报道 ↗</a></div></div>
+
+    <!-- ① 为什么被讨论 -->
+    <div class="section" id="sec1" data-chapter="01 / TREND">
+        <div class="bg-text" style="top:20%; right:-10%;">TREND</div>
+        <div class="side-en" style="left:-5%; top:10%;">WHY NOW</div>
+        <span class="title-tag">01 / WHY NOW</span>
+        <h2 class="section-title">背景：为什么“情绪价值”<br>突然被这么多人讨论？</h2>
+
+        <p class="lead">
+            先不急着下判断，先看一条曲线。有意思的是：它<b class="highlight">不是一路走高</b>，而是 2023 年 6 月<b class="highlight">从 0 直接跳出来</b>、2024 年冲到顶、然后缓慢回落。
+            可同一时间，情绪消费的市场规模却还在扩大。<b class="highlight">热度退了，生意留下了</b>——这正是我们要问的：为什么？</p>
+            
+        <div class="story-bubble"><div class="story-person"><img src="https://raw.githubusercontent.com/guanyuetuan77-lang/shujuxinwen/9bba77658a035b01e3866ad6fb3f09882eb7cead/chahua.png" alt="情绪消费故事插画"></div><div class="story-speech"><span class="story-kicker">故事线索 01 · 从一个周末开始</span>回到胥雨曦的周末：一次开盒带来的开心很具体，但它是否只是短暂的新鲜感？当类似的“小乐子”成为许多人的日常选择，个体体验便连向了更大的消费趋势。<br>来源：<a href="https://app.xinhuanet.com/news/article.html?articleId=2b5d2193758294ed1404322907d08da7" target="_blank" rel="noopener">新华社报道</a></div></div>
+
+        <div class="chart-container" id="searchTrendChart" style="height: 380px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"></div>
+        <p class="chart-caption">
+            <b class="highlight">2020-01 至 2023-05 该词搜索指数为 0</b>，2023 年 6 月起突然出现数据并快速冲高，2024Q2 达到全期峰值（约 2500），此后回落至数百。
+        </p>
+
+        <div class="analysis-box" style="background:#FFF7E0; border-left-color:var(--orange); margin-bottom:35px;">
+            <b style="color:var(--orange);">现象观察：</b>
+            <p>一个词从搜索量为零到冲上2500，只用了不到一年。但更有意思的是后面——热度掉下来了，可这门生意没有跟着消失。这引出一个问题：情绪消费到底是跟风，还是已经长成了一种稳定的需求？</p>
+        </div>
+
+        <div class="grid-2 reverse">
+            <div class="text-box">
+                <p style="text-indent:0;">但换个指标看，结论并不一样。百度<b>资讯指数</b>（媒体与内容平台的报道量）在 2024–2026 年间<b class="highlight">持续处于高位波动</b>，日均值达到 86,802。</p>
+                <div class="analysis-box">
+                    <b>两个指标为什么不一致？</b>
+                    <p>搜的人少了，写它的人没少。当消费者不再好奇这个词是什么意思，商家反而开始高频使用它——从"话题"变成"标签"，这是情绪消费进入商业化阶段的信号。</p>
+                </div>
+            </div>
+            <div class="chart-container" id="mediaTrendChart" style="height: 360px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"></div>
+        </div>
+
+        <div class="data-dashboard">
+            <div class="number-card">
+                <div class="num-box"><span class="number" style="color:var(--orange);" data-count="25.8" data-dec="1" data-done="1">25.8</span><span class="unit">亿</span></div>
+                <p class="desc">小红书“情绪价值”话题累计浏览量<br><span class="source">小红书话题页（2026-11 抓取）</span></p>
+            </div>
+            <div class="number-card">
+                <div class="num-box"><span class="number" style="color:var(--blue);" data-count="1240.5" data-dec="1" data-done="1">1240.5</span><span class="unit">万</span></div>
+                <p class="desc">该话题累计讨论量（笔记+评论）<br><span class="source">小红书话题页（2026-11 抓取）</span></p>
+            </div>
+            <div class="number-card">
+                <div class="num-box"><span class="number" style="color:var(--text);" data-count="8.68" data-dec="2" data-done="1">8.68</span><span class="unit">万/日</span></div>
+                <p class="desc">百度资讯指数季度日均值区间<br><span class="source">百度指数 2020-07 ~ 2026-11</span></p>
+            </div>
+        </div>
+
+        <p style="margin-top:35px;">把上面两条曲线摊开来看，这个词的命运分成了四个阶段：</p>
+
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-year">2020 – 2023.05</div>
+                <div class="tl-word">指数为 0 期</div>
+                <p class="tl-desc">这个词已经存在（心理学、社科文献里早有），但在大众搜索里<b>完全没有出现</b>——不是低，是零。</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">2023 年 6 月</div>
+                <div class="tl-word">“出圈”拐点</div>
+                <p class="tl-desc">搜索指数从 0 直接跳升至 1850 以上，同期资讯指数出现第一个峰值。词从学术语汇一步进入大众讨论，中间几乎没有过渡。</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">2024 年 5–6 月</div>
+                <div class="tl-word">讨论顶峰</div>
+                <p class="tl-desc">搜索指数达到全期最高（约 2500），“情绪价值”成为商品标题、社交平台的高频词。</p>
+            </div>
+            <div class="tl-item">
+                <div class="tl-year">2025 – 2026</div>
+                <div class="tl-word">常态化 / 商业化</div>
+                <p class="tl-desc">搜索热度回落至数百，但资讯指数仍高位波动、市场规模持续扩大——热度消退，消费留存。</p>
+            </div>
+        </div>
+
+        <div class="analysis-box">
+            <b>由此引出的问题：</b>
+            <p>热度退了，但钱还在流进来。下面我们把"情绪消费"拆开，看看这些钱到底流向了哪三种形态。</p>
+        </div>
+
+        <p>与此同时，它也变成了一个可测量的市场。当“情绪”进入消费统计口径，我们才有了讨论它的公共依据。</p>
+
+        <div class="data-dashboard">
+            <div class="number-card">
+                <div class="num-box"><span class="number" style="color:var(--orange);" data-count="2.7" data-dec="1" data-done="1">2.7</span><span class="unit">万亿</span></div>
+                <p class="desc">2025 年中国情绪经济市场规模<br><span class="source">数据来源：艾媒咨询</span></p>
+            </div>
+            <div class="number-card">
+                <div class="num-box"><span class="number" style="color:var(--blue);" data-count="56.3" data-dec="1" data-done="1">56.3</span><span class="unit">%</span></div>
+                <p class="desc">选择“快乐消费，为情绪价值/兴趣买单”人群占比<br><span class="source">数据来源：Soul &amp; 上海青少年研究中心</span></p>
+            </div>
+            <div class="number-card">
+                <div class="num-box"><span class="number" style="color:var(--text);" data-count="949" data-dec="0" data-done="1">949</span><span class="unit">元</span></div>
+                <p class="desc">Z世代月均情绪消费支出<br><span class="source">数据来源：中航证券</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ② 三条付费路径 -->
+    <div class="section" id="sec2" data-chapter="02 / PATHS">
+        <div class="bg-text" style="top:-5%; left:-5%;">PATHS</div>
+        <div class="side-en" style="right:-5%; bottom:10%;">WHAT &amp; WHY</div>
+        <span class="title-tag">02 / WHAT &amp; WHY</span>
+        <h2 class="section-title">动机：年轻人在为<br>哪三种“情绪”付费？</h2>
+
+        <div class="story-bubble"><div class="story-person"><img src="https://raw.githubusercontent.com/guanyuetuan77-lang/shujuxinwen/9bba77658a035b01e3866ad6fb3f09882eb7cead/chahua.png" alt="情绪消费故事插画"></div><div class="story-speech"><span class="story-kicker">故事线索 02 · 从一个盲盒到三种感受</span>对胥雨曦来说，盲盒里有等待揭晓的惊喜。其他消费也可能提供陪伴、社交连接或亲手体验的乐趣。下面把这些感受拆成三条消费路径，看看人们具体在为什么买单。</div></div><p>把“情绪消费”拆开，可以看到三条清晰的路径。<b class="highlight">同样是买快乐，它们花的钱、见效的速度、持续的时间并不一样。</b>下面三张卡使用完全相同的比较维度：</p>
+
+        <div class="path-grid">
+            <div class="path-card pc-a">
+                <div class="pc-head"><span>① 实物型</span><span class="pc-no">OBJECT</span></div>
+                <div class="pc-body">
+                    <div class="pc-field"><div class="pc-label">消费什么</div><div class="pc-value">捏捏乐 / 盲盒 / 毛绒玩具<small>代表：硅胶捏捏、Jellycat</small></div></div>
+                    <div class="pc-field"><div class="pc-label">花多少钱</div><div class="pc-value">¥1.5–30 / 件<small>实测：淘宝搜「捏捏乐」在售商品价带</small></div></div>
+                    <div class="pc-field"><div class="pc-label">期待获得</div><div class="pc-value">即时触感反馈、掌控感、片刻抽离</div></div>
+                    <div class="pc-field"><div class="pc-label">实际评价</div><div class="pc-value">好评：手感、回弹、可爱<small>吐槽：溢价、同质化、容易腻（详见表1）</small></div></div>
+                    <div class="pc-meter">
+                        <div class="m-row"><span class="m-name">见效速度</span><div class="m-track"><div class="m-fill" style="width:95%; background:var(--yellow);"></div></div><span class="m-num">快</span></div>
+                        <div class="m-row"><span class="m-name">持续时间</span><div class="m-track"><div class="m-fill" style="width:35%; background:#bbb;"></div></div><span class="m-num">短</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="path-card pc-b">
+                <div class="pc-head"><span>② 陪伴型</span><span class="pc-no">COMPANY</span></div>
+                <div class="pc-body">
+                    <div class="pc-field"><div class="pc-label">消费什么</div><div class="pc-value">语音陪伴 / 宠物 / 猫咖撸猫<small>代表：陪聊服务、猫咖、养宠支出</small></div></div>
+                    <div class="pc-field"><div class="pc-label">花多少钱</div><div class="pc-value">¥36–216 / 次<small>实测：大众点评「猫咖」深圳店家人均</small></div></div>
+                    <div class="pc-field"><div class="pc-label">期待获得</div><div class="pc-value">被倾听、被理解、稳定的关系感</div></div>
+                    <div class="pc-field"><div class="pc-label">实际评价</div><div class="pc-value">好评：随时有回应、无异味<small>吐槽：收费不透明、情感绑定</small></div></div>
+                    <div class="pc-meter">
+                        <div class="m-row"><span class="m-name">见效速度</span><div class="m-track"><div class="m-fill" style="width:70%; background:var(--pink);"></div></div><span class="m-num">中</span></div>
+                        <div class="m-row"><span class="m-name">持续时间</span><div class="m-track"><div class="m-fill" style="width:75%; background:#bbb;"></div></div><span class="m-num">长</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="path-card pc-c">
+                <div class="pc-head"><span>③ 精神体验型</span><span class="pc-no">EXPERIENCE</span></div>
+                <div class="pc-body">
+                    <div class="pc-field"><div class="pc-label">消费什么</div><div class="pc-value">脱口秀 / 演唱会 / 心理咨询<small>代表：演出门票、白噪音会员</small></div></div>
+                    <div class="pc-field"><div class="pc-label">花多少钱</div><div class="pc-value">¥29–580 / 次<small>实测：大麦「脱口秀」深圳在售票价带</small></div></div>
+                    <div class="pc-field"><div class="pc-label">期待获得</div><div class="pc-value">仪式感、自我修复、意义感</div></div>
+                    <div class="pc-field"><div class="pc-label">实际评价</div><div class="pc-value">好评：难忘、被治愈<small>吐槽：价格高、不支持退换</small></div></div>
+                    <div class="pc-meter">
+                        <div class="m-row"><span class="m-name">见效速度</span><div class="m-track"><div class="m-fill" style="width:55%; background:#CFE0FF;"></div></div><span class="m-num">中</span></div>
+                        <div class="m-row"><span class="m-name">持续时间</span><div class="m-track"><div class="m-fill" style="width:90%; background:#bbb;"></div></div><span class="m-num">长</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="analysis-box" style="background:#FFF7E0; border-left-color:var(--orange); margin-top:35px;">
+            <b style="color:var(--orange);">用同一把尺子量三条路径：</b>
+            <p>“不同平台的评分体系不一样，没法直接比"谁更好"。但价格、评分、热度这些公开数据，至少能让我们看到：三条路径花的钱差多少、买的人多不多。</p>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr><th>路径</th><th>代表样本</th><th>价格带</th><th>公开评分</th><th>热度指标</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>① 实物型</b></td><td>淘宝搜「捏捏乐」</td><td><b>¥5 – 20</b></td><td>店铺 4.5 / 4.7 / 5.0 分</td><td>6,000+ / 4,000+ 人收货</td></tr>
+                    <tr><td><b>② 陪伴型</b></td><td>大众点评搜「猫咖」（深圳）</td><td><b>¥36 – 216 / 人</b></td><td>4.2 – 4.8 分</td><td>评价数 175 – 3,066 条</td></tr>
+                    <tr><td><b>③ 精神体验型</b></td><td>大麦搜「脱口秀」（深圳）</td><td><b>¥29 – 580</b></td><td>大麦评分 8.7 – 9.5</td><td>想看 5,125 – 5,141 人</td></tr>
+                    <tr class="ctl"><td><b>对照组</b></td><td>淘宝搜「手机壳」</td><td><b>¥3.58 – 10.9</b></td><td>好评率 95%（单店可见）</td><td>全网 5,000+ – 20万+ 人付款</td></tr>
+                </tbody>
+            </table>
+        </div>
+            
+        <p>那么，年轻人愿意付费的心理动因是什么？</p>
+
+        <div class="grid-2 reverse" style="grid-template-columns:1.15fr 1fr; gap:50px; align-items:center;">
+            <div class="text-box" style="display:flex; flex-direction:column; justify-content:center;">
+                <p style="text-indent:0;">根据《2025 Z世代情绪消费报告》的数据，年轻人愿意为情绪买单，主要受到多重心理因素的驱动。</p>
+                <p style="text-indent:0;">其中，<b class="highlight">价值共鸣</b>（37.6%）与<b class="highlight">自我疗愈</b>（34.2%）位居前列，紧随其后的是仪式感、颜值主义与品质原创。这说明消费不再只是功能获取，也是一种心理投射。</p>
+                <div class="analysis-box">
+                    <b>现象观察：</b>
+                    <p>超三成的 Z 世代消费者明确表示愿意为了精神认同和缓解焦虑而付费。这是情绪消费持续增长的底层动力之一。</p>
+                </div>
+            </div>
+            <div class="chart-container" style="height:520px; padding:0; background:#fff;">
+                <div class="chart-corner tl"></div><div class="chart-corner tr"></div>
+                <div class="chart-corner bl"></div><div class="chart-corner br"></div>
+                <iframe title="Z世代情绪消费动机" src="https://public.flourish.studio/visualisation/31044178/embed?auto=1" scrolling="no" frameborder="0" style="background:transparent; width:100%; height:100%;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ③ 价格与营销 (已替换空白框) -->
+    <div class="section" id="sec3" data-chapter="03 / PRICE">
+        <div class="bg-text" style="bottom:20%; right:-5%;">PRICE</div>
+        <div class="side-en" style="left:-5%; top:40%;">MARKETING</div>
+        <span class="title-tag">03 / PRICE &amp; MARKETING</span>
+        <h2 class="section-title">价格：获得一份“情绪”，<br>到底要花多少钱？</h2>
+
+        <p>我们从可观察的营销现象出发：打开电商平台，同一件商品，标题里写的是“感觉”还是“参数”，写法并不一样。</p>
+        <div class="story-bubble"><div class="story-person"><img src="https://raw.githubusercontent.com/guanyuetuan77-lang/shujuxinwen/9bba77658a035b01e3866ad6fb3f09882eb7cead/chahua.png" alt="情绪消费故事插画"></div><div class="story-speech"><span class="story-kicker">故事线索 03 · 感受如何标价</span>盲盒的价格买到实体玩具；“隐藏款”的可能性、开盒瞬间的期待，也构成体验的一部分。商家如何把这些体验写进标题、放进定价？这一部分从价格与营销中寻找答案。</div></div>
+
+        <div class="tag-cloud">
+            <div class="bubble">🧸 治愈</div>
+            <div class="bubble">🫧 解压</div>
+            <div class="bubble">✨ 情绪价值</div>
+            <div class="bubble">🍬 拒绝内耗</div>
+            <div class="bubble">🎧 打工人续命</div>
+            <div class="bubble">🛍️ 悦己</div>
+        </div>
+
+        <div class="analysis-box" style="background:#FFF7E0; border-left-color:var(--orange);">
+            <b style="color:var(--orange);">案例对象：捏捏乐（硅胶解压玩具）</b>
+            <p>情绪商品与普通功能商品在电商平台上的表现差异，直接体现在了销量增速上。</p>
+        </div>
+
+        <!-- 替换框 1：原词频统计 -> 解压玩具销量增速 -->
+        <div class="grid-2" style="margin-top:25px;">
+            <div class="text-box">
+                <p style="text-indent:0;">目测前 10 条标题，捏捏乐几乎全部使用<b class="highlight">“解压”“脆皮”“爆浆”“随心配”</b>这类感觉/口感词；而对照组手机壳标题则是<b class="highlight">“肤感”“液态硅胶”“磁吸”“磨砂”</b>这类材质/功能词。</p>
+                <div class="analysis-box">
+                    <b>可观察到的现象：</b>
+                    <p>情绪商品的标题在描述“你将获得什么感觉”，功能商品的标题在描述“它是什么做的”。这种主打情绪价值的商品，直接迎来了销量爆发。</p>
+                </div>
+            </div>
+            <!-- 新的数据卡 -->
+            <div class="data-dashboard" style="flex-direction: column; gap: 15px; margin: 0;">
+                <div class="number-card" style="padding: 20px;">
+                    <div class="num-box"><span class="number" style="color: var(--orange); font-size: 3rem;">+100</span><span class="unit">%</span></div>
+                    <p class="desc">淘宝天猫“解压玩具”销售额同比增速<br><span class="source">数据来源：魔镜洞察</span></p>
+                </div>
+                <div class="number-card" style="padding: 20px;">
+                    <div class="num-box"><span class="number" style="color: var(--blue); font-size: 3rem;">+300</span><span class="unit">%</span></div>
+                    <p class="desc">淘宝天猫“解压玩具”销量同比增速<br><span class="source">数据来源：魔镜洞察</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 跨品类对照 -->
+        <div class="vs-grid">
+            <div class="vs-card hot">
+                <div class="vs-tag">情绪商品：捏捏乐（淘宝）</div>
+                <div class="vs-img">🧸</div>
+                <div class="vs-list">
+                    <div class="vs-row"><span class="k">商品标题示例</span><span class="v">“解压脆皮捏捏·PU爆浆”</span></div>
+                    <div class="vs-row"><span class="k">价格带</span><span class="v price">¥ 5 – 20</span></div>
+                    <div class="vs-row"><span class="k">可见销量</span><span class="v">4,000+ / 6,000+ 人收货</span></div>
+                    <div class="vs-row"><span class="k">店铺评分</span><span class="v">4.5 / 4.7 / 5.0 分</span></div>
+                    <div class="vs-row"><span class="k">标题高频词</span><span class="v">解压 / 脆皮 / 爆浆 / 随心配</span></div>
+                </div>
+                <p class="vs-quote">典型标题：“解压脆皮捏捏 · 慢回弹手感 · 无异味”</p>
+            </div>
+            <div class="vs-card plain">
+                <div class="vs-tag">功能商品（对照组）：手机壳（淘宝）</div>
+                <div class="vs-img">📱</div>
+                <div class="vs-list">
+                    <div class="vs-row"><span class="k">商品标题示例</span><span class="v">“粉白色液态硅胶手机壳”</span></div>
+                    <div class="vs-row"><span class="k">价格带</span><span class="v price">¥ 3.58 – 10.9</span></div>
+                    <div class="vs-row"><span class="k">可见销量</span><span class="v">全网 5,000+ – 20万+ 人付款</span></div>
+                    <div class="vs-row"><span class="k">好评率</span><span class="v">95%（单店可见）</span></div>
+                    <div class="vs-row"><span class="k">标题高频词</span><span class="v">肤感 / 液态硅胶 / 磁吸 / 磨砂</span></div>
+                </div>
+                <p class="vs-quote">典型标题：“少女粉磁吸波浪磨砂手机壳 · 包邮”</p>
+            </div>
+        </div>
+       
+        <!-- 替换框 2：原溢价率计算 -> 盲盒与传统玩具毛利率对比 -->
+        <div class="analysis-box" style="background:#FFF7E0; border-left-color:var(--orange); margin-top:40px;">
+            <b style="color:var(--orange);">情绪价值的利润空间有多大？</b>
+            <p>既然无法直接计算捏捏乐的溢价率，我们不妨看看情绪消费的另一典型代表——盲盒。与传统玩具相比，为“惊喜”买单的毛利率差异惊人。</p>
+        </div>
+        <div class="chart-container" id="marginChart" style="margin-top:20px;"></div>
+
+        <!-- 替换框 3：原价格销量散点图 -> 玩家复购与消费频次 -->
+        <div class="grid-2 reverse" style="margin-top:40px;">
+            <div class="text-box">
+                <p style="text-indent:0;">把视野放大到所有“情绪消费”，可以看到<b class="highlight">不同路径的单价差异非常大</b>：一次捏捏只要几块钱到几十块，一场脱口秀最高到 580 元。</p>
+                <div class="analysis-box">
+                    <b>数据发现：</b>
+                    <p>实测价格带跨度：实物型 ¥5–20，陪伴型 ¥36–216，体验型 ¥29–580。<b>最贵的体验型价格是实物型的约 19 倍</b>（按区间上限比较）。同时，中航证券研报指出，65% 的 Z 世代明确表示愿意为具有社交或情绪属性的产品支付溢价。</p>
+                </div>
+            </div>
+            <div class="chart-container" id="costChart" style="position: relative;"></div>
+        </div>
+
+        <div class="analysis-box" style="margin-top:40px; background:#FFF7E0; border-left-color:var(--orange);">
+            <b style="color:var(--orange);">冲动消费，还是长期习惯？</b>
+            <p>低客单价的捏捏并不是“一锤子买卖”。调查显示，超过半数的玩家每月至少购买一次，近两成重度玩家每月消费超500元。</p>
+        </div>
+        <div class="chart-container" id="repurchaseChart" style="margin-top:20px;"></div>
+        
+        <!-- 品类分布 -->
+        <div class="grid-2" style="margin-top:40px;">
+            <div class="text-box">
+                <p style="text-indent:0;">从品类看，情绪消费并不集中在某一个领域，而是渗透进了日常的方方面面。</p>
+                <div class="analysis-box">
+                    <b>数据发现：</b>
+                    <p>《2025 Z世代情绪消费报告》的“情绪价值买单品类 TOP 5”中，<b class="highlight">实物消费 40.7%</b>与<b class="highlight">体验消费 39.4%</b>几乎持平，社交关系 28.1%、数字消费 27.7%、联名/IP 24.9% 依次跟随。</p>
+                </div>
+            </div>
+            <div class="chart-container" id="wordFreqChart2" style="position: relative;"></div>
+        </div>
+        
+        <!-- 支付溢价意愿 -->
+        <div class="grid-2" style="margin-top:40px;">
+            <div class="text-box">
+                <p style="text-indent:0;">最后是那个最直接的问题：愿不愿意为情绪多付钱？</p>
+                <div class="analysis-box">
+                    <b>数据发现：</b>
+                    <p>65% 的 Z 世代愿意为具有社交或情绪属性的产品支付溢价，35% 表示价格敏感。数据来源：中航证券。</p>
+                </div>
+            </div>
+            <div class="chart-container" id="premiumChart" style="position: relative;"></div>
+        </div>
+    </div>
+
+    <!-- ④ 真实体验 -->
+    <div class="section" id="sec4" data-chapter="04 / VOICES">
+        <div class="bg-text" style="top:-5%; left:-5%;">VOICES</div>
+        <div class="side-en" style="right:-5%; top:30%;">WHAT PEOPLE SAY</div>
+        <span class="title-tag">04 / VOICES</span>
+        <h2 class="section-title">体验：买了的人，<br>真的觉得“值”吗？</h2>
+
+        <div class="story-bubble"><div class="story-person"><img src="https://raw.githubusercontent.com/guanyuetuan77-lang/shujuxinwen/9bba77658a035b01e3866ad6fb3f09882eb7cead/chahua.png" alt="情绪消费故事插画"></div><div class="story-speech"><span class="story-kicker">故事线索 04 · 开心能留下多久</span>报道记录了胥雨曦抽到隐藏款时的满足与开心。但一次愉悦能否变成持续的好体验，还要看产品质量、实际使用和个人期待。接下来回到用户评价，看看“值”与“不值”分别发生在哪里。</div></div><p>同一种“解压”，在不同人身上呈现出的效果并不一样。网上有一条被转了很多次的评价，说出了很多人没说出口的那部分：</p>
+
+        <div class="pull-quote">
+            <div class="pq-label">“生活里很难有即时回报，但按下去就有”</div>
+            <div class="pq-text">“喜欢触手可及的即时反馈。按下去，就会有‘回报’，生活中很少有这样的体验：这也是为什么大家讨厌筋膜感的原因，给人一种完全无法征服的对抗感，越玩越来气。”</div>
+            <div class="pq-source">—— 小红书用户 @麻辣小王 · 公开评价</div>
+        </div>
+
+        <p>但在真实的商品评论区里，这种“即时反馈”的效果却呈现出两极分化。点击切换看看：</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="t1">说它值（治愈手感）</button>
+            <button class="tab-btn" data-tab="t2">说它坑（质量堪忧）</button>
+        </div>
+
+        <div class="tab-content active" id="t1">
+            <div class="chat-wrapper">
+                <div class="chat-bubble">
+                    <div class="text">“真的特别特别好，这个价格真的很值了！！我是肌小力，捏的完全没问题，很粘糊，回弹慢，捏起来很舒服，没有什么瑕疵。”</div>
+                    <div class="meta"><span>淘宝用户 @懒大王^</span><span>好评</span></div>
+                </div>
+                <div class="chat-bubble right">
+                    <div class="text">“太好玩了 就是泥感 可以摊饼 也可以捏到底 我应该肌小力 可以捏得动 也是我喜欢的软袋子ovo”</div>
+                    <div class="meta"><span>淘宝用户 @暉徽</span><span>带图好评</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="t2">
+            <div class="chat-wrapper">
+                <div class="chat-bubble">
+                    <div class="text">“特别难玩 没有性价比 一点也不解压 反而增压了”</div>
+                    <div class="meta"><span>淘宝用户 @Pluto.</span><span>差评</span></div>
+                </div>
+                <div class="chat-bubble right">
+                    <div class="text">“玩没一天袋子就破了 质量感人。捏了都不能回弹。”</div>
+                    <div class="meta"><span>淘宝用户 @-uvit / @一点点</span><span>差评</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 捏捏小游戏 -->
+        <div class="squishy-game">
+            <div class="squishy-text">体验一下：按住它，看看“即时反馈”是什么感觉。<br>（点击 / 长按均可）</div>
+            <button class="squishy" id="squishy" aria-label="捏捏乐互动"></button>
+            <div class="secret-msg" id="secretMsg"></div>
+        </div>
+    </div>
+
+    <!-- ⑤ 结语 -->
+    <div class="section" id="sec5" data-chapter="05 / CONCLUSION">
+        <div class="bg-text" style="top:0; right:-10%;">SO WHAT</div>
+        <div class="side-en" style="left:-5%; top:20%;">CONCLUSION</div>
+        <span class="title-tag">05 / SO WHAT</span>
+        <h2 class="section-title">结语：热度退了，<br>生意留下了。</h2>
+
+        <div class="story-ending"><span class="story-kicker" style="color:#FFD600">回到那个周末</span><h2>盒子会打开，<br>快乐会留下些什么？</h2><p>胥雨曦把开盲盒当作忙碌学业中的一点“小乐子”。数据让我们看见这类选择的规模，故事提醒我们：每个数字背后，都是具体的人和具体的一刻。</p><p>也许值得继续追问的，不只是人们为快乐付了多少钱，<br>还有这些快乐，如何回到他们真实的生活里。</p></div>
+        
+        <div class="macro-box">
+            <h2>热度会退场，感受会留下</h2>
+            <p>当搜索热度从峰值回落，情绪消费并没有消失。它只是从一个醒目的热词，慢慢落进日常选择：一次陪伴、一点松弛、一个愿意反复使用的小物件。</p>
+            <p>价格标签能写出成本，却很难完整标注一次体验的意义。相同的商品，有人买到的是功能，有人买到的是故事、社交连接，或短暂从忙碌里喘口气的空间。</p>
+            <p>因此，这门生意真正值得观察的，不只是人们愿意为快乐付多少钱，而是快乐能否被兑现、被记住，并在生活里留下可感知的价值。</p>
+        </div>
+
+        <div class="analysis-box">
+            <b>把数字放回生活：</b>
+            <p>从 2.7 万亿的市场规模，到 949 元的月均支出，再到一次具体的消费体验，数字最终指向的是人的感受。它不是可被简单标价的商品，却正在影响我们如何选择、如何相遇，以及如何照料自己的日常。</p>
+        </div>
+
+        <div class="checklist">
+            <h3>把感受带回日常</h3>
+            <div class="check-item"><div class="box"></div><div class="ci-text">最近什么小事，确实让我感觉好了一点？</div></div>
+            <div class="check-item"><div class="box"></div><div class="ci-text">这份快乐来自物件本身，还是和谁一起经历的时刻？</div></div>
+            <div class="check-item"><div class="box"></div><div class="ci-text">如果把它带进明天的生活，我希望留下什么？</div></div>
+        </div>
+
+        <div style="height:64px" aria-hidden="true"></div>
+        <div class="footer-method">
+            <h3>方法说明与数据来源</h3>
+            <ul>
+                <li><b>趋势数据：</b>百度指数（关键词“情绪价值”，PC+移动，全国），2020-07 至 2026-11，按季度取日均值。</li>
+                <li><b>平台体量：</b>小红书「情绪价值」话题页累计数据（2026-11 抓取）。</li>
+                <li><b>市场与人群：</b>艾媒咨询（情绪经济规模）；Soul &amp; 上海青少年研究中心《2025 Z世代情绪消费报告》；中航证券研报（情绪消费支出、溢价意愿）；魔镜洞察（解压玩具销量）；惊蛰研究所（复购与频次）。</li>
+                <li><b>价格与供给：</b>本组自行搜集，2026-11，淘宝、大众点评、大麦。</li>
+                <li><b>用户评价：</b>淘宝 / 大众点评 / 小红书公开评价，2026-11 抓取并作匿名化处理。</li>
+            </ul>
+            <p style="margin-top:15px;">制作：数据新闻课程小组｜数据采集与可视化：郭莹婷 庄颖宁｜2026-11</p>
+        </div>
+    </div>
+</div>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+
+<script>
+/* ================= 开屏进入 ================= */
+function enterSite() {
+    var lp = document.getElementById('landingPage');
+    lp.classList.add('hide');
+    document.body.classList.remove('locked');
+    setTimeout(function () { 
+        lp.style.display = 'none'; 
+        // 【关键修复】开屏隐藏后，强制图表重绘，解决空白问题
+        charts.forEach(function (c) { try { c.resize(); } catch (e) {} });
+        onScroll(); 
+    }, 520);
+}
+
+/* ================= 基础配置 ================= */
+var INK = '#1A1A1A', ORANGE = '#FF5A00', BLUE = '#0038FF', YELLOW = '#FFD600';
+var axisBase = { axisLine: { lineStyle: { color: INK } }, axisTick: { show: false }, axisLabel: { color: '#666', fontSize: 11 } };
+var charts = [];
+
+function makeChart(id, option) {
+    var el = document.getElementById(id);
+    if (!el || typeof echarts === 'undefined') return null;
+    var c = echarts.init(el, null, { renderer: 'canvas' });
+    c.setOption(option);
+    charts.push(c);
+    return c;
+}
+window.addEventListener('resize', function () {
+    charts.forEach(function (c) { try { c.resize(); } catch (e) {} });
+});
+
+/* ================= 测试弹窗 ================= */
+var modalData = {
+    func: {
+        t: '你选择了：为了实用功能',
+        p: '你是个理性的人。但看看你的购物车，那件“买来吃灰”的网红小家电，或者那颗为了凑单买的盲盒。商家早已把“情绪”藏进了“实用”的包装里。往下看，数据揭示了这门生意到底有多大。'
+    },
+    emo: {
+        t: '你选择了：为了情绪价值',
+        p: '这不丢人，超过一半的 Z 世代都和你做了一样的事。但花了几十块买来的捏捏乐，真的缓解了你的焦虑，还是只换来两小时的“保质期”？让我们用真实的价格和评价来说话。'
+    }
+};
+function showResult(type) {
+    var d = modalData[type];
+    document.getElementById('modalTitle').innerHTML = d.t;
+    document.getElementById('modalText').innerHTML = d.p;
+    document.getElementById('resultModal').classList.add('active');
+}
+function closeModal() { document.getElementById('resultModal').classList.remove('active'); }
+function closeAndScroll() {
+    closeModal();
+    var t = document.getElementById('sec1');
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ================= 数字滚动逻辑 ================= */
+function animateCount(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
+    var start = null, dur = 1800;
+    el.textContent = (0).toFixed(dec);
+    function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * e).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step); else el.textContent = target.toFixed(dec);
+    }
+    requestAnimationFrame(step);
+}
+
+function setupObservers() {
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var el = en.target;
+            if (el.matches('.number[data-count]')) {
+                animateCount(el);
+            }
+            io.unobserve(el);
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.number[data-count]').forEach(function (el) { io.observe(el); });
+    setTimeout(function () {
+        document.querySelectorAll('.number[data-count]:not([data-done])').forEach(function (el) {
+            el.textContent = parseFloat(el.dataset.count).toFixed(parseInt(el.dataset.dec || '0', 10));
+            el.dataset.done = '1';
+        });
+    }, 3000);
+}
+
+/* ================= 进度条 / 章节标签 / 侧边导航 ================= */
+var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+var navLinks = Array.prototype.slice.call(document.querySelectorAll('.side-nav a'));
+function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    var btn = document.getElementById('backToTop');
+    btn.style.display = window.scrollY > 600 ? 'block' : 'none';
+
+    var cur = sections[0], mid = window.scrollY + window.innerHeight * 0.35;
+    sections.forEach(function (s) { if (s.offsetTop <= mid) cur = s; });
+    document.getElementById('mobileChapter').textContent = cur.dataset.chapter || '';
+    navLinks.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+    });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ================= Tab 切换 ================= */
+document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-content').forEach(function (c) { c.classList.remove('active'); });
+        btn.classList.add('active');
+        var target = document.getElementById(btn.dataset.tab);
+        if (target) target.classList.add('active');
+    });
+});
+
+/* ================= 清单勾选 ================= */
+document.querySelectorAll('.check-item').forEach(function (item) {
+    item.addEventListener('click', function () { item.classList.toggle('done'); });
+});
+
+/* ================= 捏捏小游戏 ================= */
+(function () {
+    var ball = document.getElementById('squishy');
+    var msg = document.getElementById('secretMsg');
+    if (!ball) return;
+    var count = 0;
+    var phrases = ['被安慰到了', '压力 -1', '手感不错', '再捏一下', '续命中', '心情 +1', '解压！', '值了'];
+    function popText(x, y) {
+        var t = document.createElement('div');
+        t.className = 'float-text';
+        t.textContent = phrases[count % phrases.length];
+        t.style.left = (x - 30) + 'px';
+        t.style.top = (y - 40) + 'px';
+        t.style.color = count % 2 ? ORANGE : BLUE;
+        document.body.appendChild(t);
+        setTimeout(function () { t.remove(); }, 850);
+    }
+    function handle(x, y) {
+        count++;
+        popText(x, y);
+        if (count >= 5 && msg && !msg.classList.contains('show')) {
+            msg.innerHTML = '你刚刚花了 5 次力气，换来了 0 元的快乐。<br>而一块真正的捏捏，只要 ¥5–20。<br><b>这就是“情绪价值”最直白的定价方式。</b>';
+            msg.classList.add('show');
+        }
+    }
+    ball.addEventListener('click', function (e) { handle(e.clientX, e.clientY); });
+    ball.addEventListener('touchend', function (e) {
+        var t = e.changedTouches[0];
+        if (t) handle(t.clientX, t.clientY);
+    }, { passive: true });
+})();
+
+/* ================= 键盘翻页 ================= */
+document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var idx = 0, mid = window.scrollY + window.innerHeight * 0.35;
+    sections.forEach(function (s, i) { if (s.offsetTop <= mid) idx = i; });
+    if (e.key === 'ArrowRight') idx = Math.min(idx + 1, sections.length - 1);
+    else idx = Math.max(idx - 1, 0);
+    sections[idx].scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ================= 图表 ================= */
+var qLabels = ['2020Q1','2020Q2','2020Q3','2020Q4','2021Q1','2021Q2','2021Q3','2021Q4',
+               '2022Q1','2022Q2','2022Q3','2022Q4','2023Q1','2023Q2','2023Q3','2023Q4',
+               '2024Q1','2024Q2','2024Q3','2024Q4','2025Q1','2025Q2','2025Q3','2025Q4',
+               '2026Q1','2026Q2','2026Q3','2026Q4*'];
+
+/* 图1 搜索指数 */
+makeChart('searchTrendChart', {
+    tooltip: { trigger: 'axis', confine: true, backgroundColor: INK, borderColor: INK, textStyle: { color: '#fff' },
+        formatter: function (p) { return p[0].name + '<br>搜索指数（季度日均）：' + p[0].value; } },
+    grid: { left: '8%', right: '6%', bottom: '18%', top: '14%', containLabel: true },
+    xAxis: Object.assign({ type: 'category', data: qLabels, boundaryGap: false,
+        axisLabel: { rotate: 45, fontSize: 10, interval: 1 } }, axisBase, { splitLine: { show: false } }),
+    yAxis: Object.assign({ type: 'value', name: '搜索指数' }, axisBase),
+    series: [{
+        name: '搜索指数', type: 'line', smooth: true, symbolSize: 7,
+        lineStyle: { width: 4, color: ORANGE }, itemStyle: { color: ORANGE, borderColor: INK, borderWidth: 2 },
+        areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [{ offset: 0, color: 'rgba(255,90,0,.32)' }, { offset: 1, color: 'rgba(255,90,0,0)' }] } },
+        data: [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,600,1850,1850,
+               1700,2500,1650,1300, 1200,1050,800,600, 500,420,360,300],
+        markArea: {
+            itemStyle: { color: 'rgba(255,214,0,0.25)' },
+            label: { color: INK, fontWeight: 'bold', fontSize: 11 },
+            data: [
+                [{ name: '出圈期', xAxis: '2023Q2' }, { xAxis: '2023Q3' }],
+                [{ name: '讨论顶峰', xAxis: '2024Q2' }, { xAxis: '2024Q2' }]
+            ]
+        }
+    }]
+});
+
+/* 图2 资讯指数 */
+makeChart('mediaTrendChart', {
+    tooltip: { trigger: 'axis', confine: true, backgroundColor: INK, borderColor: INK, textStyle: { color: '#fff' },
+        formatter: function (p) { return p[0].name + '<br>资讯指数（季度日均）：约 ' + p[0].value.toLocaleString(); } },
+    grid: { left: '15%', right: '8%', bottom: '18%', top: '18%', containLabel: true },
+    xAxis: Object.assign({ type: 'category', data: qLabels, boundaryGap: false,
+        axisLabel: { rotate: 45, fontSize: 10, interval: 3 } }, axisBase, { splitLine: { show: false } }),
+    yAxis: Object.assign({ 
+        type: 'value', 
+        name: '资讯指数',
+        nameTextStyle: { padding: [0, 0, 0, -20] }, 
+        axisLabel: { formatter: function (v) { return v >= 1000 ? (v / 1000) + 'k' : v; } } 
+    }, axisBase),
+    series: [{
+        name: '资讯指数', type: 'line', smooth: true, symbolSize: 6,
+        lineStyle: { width: 3, color: BLUE }, itemStyle: { color: BLUE, borderColor: INK, borderWidth: 2 },
+        areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [{ offset: 0, color: 'rgba(0,56,255,.22)' }, { offset: 1, color: 'rgba(0,56,255,0)' }] } },
+        data: [0,0,0,0, 1000,1000,1000,1000, 1000,2000,2000,3000,
+               5000,12000,25000,45000, 55000,60000,75000,110000,
+               130000,95000,80000,95000, 105000,95000,75000,70000]
+    }]
+});
+
+/* 图3 盲盒与传统玩具毛利率对比 (新增修复) */
+makeChart('marginChart', {
+    tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'shadow' }, backgroundColor: INK, borderColor: INK,
+        textStyle: { color: '#fff' }, formatter: '{b}: {c}%' },
+    grid: { left: '15%', right: '10%', top: '15%', bottom: '15%', containLabel: true },
+    xAxis: Object.assign({ type: 'category', data: ['泡泡玛特 (情绪/IP)', '传统塑料玩具 (功能)'] }, axisBase),
+    yAxis: Object.assign({ type: 'value', name: '毛利率 (%)', max: 80 }, axisBase),
+    series: [{
+        type: 'bar', barWidth: '40%',
+        itemStyle: { borderColor: INK, borderWidth: 2 },
+        label: { show: true, position: 'top', fontWeight: 'bold', formatter: '{c}%' },
+        data: [
+            { value: 64, itemStyle: { color: ORANGE } },
+            { value: 25, itemStyle: { color: '#CFCFCF' } }
+        ]
+    }]
+});
+
+/* 图4 玩家复购与消费频次 (新增修复) */
+makeChart('repurchaseChart', {
+    tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'shadow' }, backgroundColor: INK, borderColor: INK,
+        textStyle: { color: '#fff' }, formatter: '{b}: {c}%' },
+    grid: { left: '30%', right: '15%', top: '15%', bottom: '15%' },
+    xAxis: Object.assign({ type: 'value', name: '占比 (%)', max: 60 }, axisBase),
+    yAxis: Object.assign({ type: 'category', data: ['每月消费超500元 (重度)', '每月至少购买1次 (整体)'] }, axisBase),
+    series: [{
+        type: 'bar', barWidth: 24,
+        itemStyle: { borderColor: INK, borderWidth: 2, borderRadius: [0, 4, 4, 0] },
+        label: { show: true, position: 'right', fontWeight: 'bold', formatter: '{c}%' },
+        data: [
+            { value: 19, itemStyle: { color: '#FF90C2' } }, // 修复了 PINK 变量未定义的报错
+            { value: 51, itemStyle: { color: BLUE } }
+        ]
+    }]
+});
+
+/* 图5 价格区间 */
+var costNames = ['捏捏乐（实物型）', '手机壳（对照组）', '猫咖（陪伴型）', '脱口秀（体验型）'];
+var costMin = [5, 3.58, 36, 29];
+var costMax = [20, 10.9, 216, 580];
+var costColors = [YELLOW, '#D6D6D6', '#FF90C2', '#CFE0FF'];
+makeChart('costChart', {
+    tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'shadow' }, backgroundColor: INK, borderColor: INK,
+        textStyle: { color: '#fff' },
+        formatter: function (p) {
+            var i = p[0].dataIndex;
+            return costNames[i] + '<br>价格区间：¥' + costMin[i] + ' – ¥' + costMax[i];
+        } },
+    grid: { left: '26%', right: '16%', top: '10%', bottom: '12%' },
+    xAxis: Object.assign({ type: 'value', name: '元' }, axisBase),
+    yAxis: Object.assign({ type: 'category', data: costNames }, axisBase),
+    series: [
+        { type: 'bar', stack: 's', itemStyle: { color: 'transparent' }, emphasis: { itemStyle: { color: 'transparent' } },
+          data: costMin },
+        { type: 'bar', stack: 's', barWidth: 24,
+          itemStyle: { borderColor: INK, borderWidth: 1.5 },
+          label: { show: true, position: 'right', fontWeight: 'bold', color: INK,
+              formatter: function (p) { var i = p.dataIndex; return '¥' + costMin[i] + '–' + costMax[i]; } },
+          data: costMax.map(function (v, i) {
+              return { value: +(v - costMin[i]).toFixed(2), itemStyle: { color: costColors[i] } };
+          })
+        }
+    ]
+});
+
+/* 图6 品类分布 */
+makeChart('wordFreqChart2', {
+    tooltip: { trigger: 'axis', confine: true, axisPointer: { type: 'shadow' }, backgroundColor: INK, borderColor: INK,
+        textStyle: { color: '#fff' },
+        formatter: function (p) { return p[0].name + '：' + p[0].value + '%（多选题）'; } },
+    grid: { left: '22%', right: '14%', top: '10%', bottom: '12%' },
+    xAxis: Object.assign({ type: 'value', name: '%', max: 46 }, axisBase),
+    yAxis: Object.assign({ type: 'category', data: ['联名 / IP', '数字消费', '社交关系', '体验消费', '实物消费'],
+        axisLabel: { color: INK, fontSize: 13, fontWeight: 'bold' } }, axisBase),
+    series: [{ type: 'bar', barWidth: 24,
+        itemStyle: { borderColor: INK, borderWidth: 1.5, borderRadius: [0, 4, 4, 0] },
+        label: { show: true, position: 'right', fontWeight: 'bold', color: INK, formatter: '{c}%' },
+        data: [
+            { value: 24.9, itemStyle: { color: '#CFCFCF' } },
+            { value: 27.7, itemStyle: { color: '#FF90C2' } },
+            { value: 28.1, itemStyle: { color: YELLOW } },
+            { value: 39.4, itemStyle: { color: BLUE } },
+            { value: 40.7, itemStyle: { color: ORANGE } }
+        ]
+    }]
+});
+
+/* 图7 支付溢价意愿 */
+makeChart('premiumChart', {
+    tooltip: { trigger: 'item', confine: true, backgroundColor: INK, borderColor: INK, textStyle: { color: '#fff' },
+        formatter: '{b}：{c}%' },
+    legend: { bottom: 0, textStyle: { color: '#333', fontSize: 11 } },
+    series: [{
+        type: 'pie', radius: ['45%', '72%'], center: ['50%', '45%'],
+        label: { formatter: '{b}\n{d}%', fontWeight: 'bold', color: INK, fontSize: 11 },
+        itemStyle: { borderColor: '#fff', borderWidth: 3 },
+        data: [
+            { name: '愿意为情绪/社交属性支付溢价', value: 65, itemStyle: { color: ORANGE } },
+            { name: '价格敏感 / 不愿支付溢价', value: 35, itemStyle: { color: '#CFCFCF' } }
+        ]
+    }]
+});
+
+/* ================= 启动 ================= */
+window.addEventListener('load', function () {
+    setupObservers();
+    onScroll();
+});
+</script>
+
+</body>
+</html>
